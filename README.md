@@ -223,7 +223,7 @@ bashgit init
 git add .
 git commit -m "Initial commit: NOX project setup"
 git branch -M main
-git remote add origin https://github.com/yourusername/nox.git
+git remote add origin https://github.com/yourusername/nox.git](https://aneferez.github.io/Nox-v2/
 git push -u origin main
 
 ✨ What Makes This Package Professional
