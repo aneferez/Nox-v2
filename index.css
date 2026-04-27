@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* Smooth UI */
+body {
+  font-family: system-ui, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #7c3aed;
+  border-radius: 10px;
+}
