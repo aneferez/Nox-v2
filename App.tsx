@@ -4,19 +4,20 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import {
   onAuthStateChanged,
-  User,
   signOut,
 } from "firebase/auth";
+import type { User } from "firebase/auth";
 import { auth } from "./firebase";
 
-import useReminders from "./hooks/useReminders";
-import Sidebar, { ViewType } from "./components/Sidebar";
-import Home from "./pages/Home";
-import Reminders from "./pages/Reminders";
-import Timeline from "./components/Timeline";
-import SplashScreen from "./components/SplashScreen";
-import Login from "./pages/Login";
-import NoxIcon from "./components/NoxIcon";
+import useReminders from "./useReminders";
+import Sidebar from "./Sidebar";
+import type { ViewType } from "./Sidebar";
+import Home from "./Home";
+import Reminders from "./Reminders";
+import Timeline from "./Timeline";
+import SplashScreen from "./SplashScreen";
+import Login from "./Login";
+import NoxIcon from "./NoxIcon";
 
 export default function App() {
   const { reminders, addReminder, updateReminder } = useReminders();
@@ -34,29 +35,19 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // 🔥 AUTH STATE LISTENER
   useEffect(() => {
-    console.log("🎧 Setting up auth state listener...");
-    
     const unsub = onAuthStateChanged(auth, (u) => {
-      console.log("📡 Auth state changed:", u?.email || "No user");
-      
       if (u) {
-        console.log("✅ User logged in:", u.email);
         setUser(u);
         setView("home");
       } else {
-        console.log("❌ User logged out");
         setUser(null);
       }
-      
+
       setAuthLoading(false);
     });
 
-    return () => {
-      console.log("🧹 Cleaning up auth listener");
-      unsub();
-    };
+    return unsub;
   }, []);
 
   // ✅ SPLASH SCREEN
@@ -96,6 +87,8 @@ export default function App() {
         <div className="flex items-center justify-between p-4 border-b border-zinc-800">
           <div className="flex items-center gap-3">
             <button
+              type="button"
+              aria-label="Open navigation"
               className="md:hidden"
               onClick={() => setMenuOpen(true)}
             >
@@ -122,6 +115,7 @@ export default function App() {
             </div>
 
             <button
+              type="button"
               onClick={() => signOut(auth)}
               className="flex items-center gap-2 bg-zinc-800 px-3 py-2 rounded-lg hover:bg-zinc-700 transition-colors"
             >

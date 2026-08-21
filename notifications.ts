@@ -17,9 +17,9 @@ export const scheduleNotification = (
 
   const delay = targetTime - now;
 
-  if (delay <= 0) return;
+  if (delay <= 0 || !("Notification" in window)) return null;
 
-  setTimeout(() => {
+  return window.setTimeout(() => {
     new Notification("⏰ Reminder", {
       body: title,
     });

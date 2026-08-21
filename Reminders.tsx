@@ -1,4 +1,4 @@
-import type { Reminder } from "../hooks/useReminders";
+import type { Reminder } from "./useReminders";
 
 export default function Reminders({ reminders }: { reminders: Reminder[] }) {
   return (

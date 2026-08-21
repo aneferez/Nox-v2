@@ -1,4 +1,5 @@
 import { Home, Bell, Calendar, X } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import NoxIcon from "./NoxIcon";
 
@@ -11,23 +12,27 @@ type Props = {
   setOpen: (v: boolean) => void;
 };
 
-export default function Sidebar({ view, setView, open, setOpen }: Props) {
-  const Item = ({
-    icon: Icon,
-    label,
-    value,
-  }: {
-    icon: any;
-    label: string;
-    value: ViewType;
-  }) => (
+type SidebarItemProps = {
+  icon: LucideIcon;
+  label: string;
+  value: ViewType;
+  activeView: ViewType;
+  onSelect: (view: ViewType) => void;
+};
+
+function SidebarItem({
+  icon: Icon,
+  label,
+  value,
+  activeView,
+  onSelect,
+}: SidebarItemProps) {
+  return (
     <button
-      onClick={() => {
-        setView(value);
-        setOpen(false);
-      }}
+      type="button"
+      onClick={() => onSelect(value)}
       className={`flex items-center gap-3 p-3 rounded-lg w-full ${
-        view === value
+        activeView === value
           ? "bg-purple-600 text-white"
           : "text-gray-400 hover:bg-zinc-800"
       }`}
@@ -36,6 +41,13 @@ export default function Sidebar({ view, setView, open, setOpen }: Props) {
       {label}
     </button>
   );
+}
+
+export default function Sidebar({ view, setView, open, setOpen }: Props) {
+  const handleSelect = (nextView: ViewType) => {
+    setView(nextView);
+    setOpen(false);
+  };
 
   return (
     <>
@@ -49,9 +61,9 @@ export default function Sidebar({ view, setView, open, setOpen }: Props) {
         </div>
 
         <nav className="flex flex-col gap-3">
-          <Item icon={Home} label="Home" value="home" />
-          <Item icon={Bell} label="Reminders" value="reminders" />
-          <Item icon={Calendar} label="Timeline" value="timeline" />
+          <SidebarItem icon={Home} label="Home" value="home" activeView={view} onSelect={handleSelect} />
+          <SidebarItem icon={Bell} label="Reminders" value="reminders" activeView={view} onSelect={handleSelect} />
+          <SidebarItem icon={Calendar} label="Timeline" value="timeline" activeView={view} onSelect={handleSelect} />
         </nav>
       </div>
 
@@ -75,15 +87,15 @@ export default function Sidebar({ view, setView, open, setOpen }: Props) {
                 <h2 className="text-purple-500 text-lg">NOX</h2>
               </div>
 
-              <button onClick={() => setOpen(false)}>
+              <button type="button" aria-label="Close navigation" onClick={() => setOpen(false)}>
                 <X />
               </button>
             </div>
 
             <nav className="flex flex-col gap-3">
-              <Item icon={Home} label="Home" value="home" />
-              <Item icon={Bell} label="Reminders" value="reminders" />
-              <Item icon={Calendar} label="Timeline" value="timeline" />
+              <SidebarItem icon={Home} label="Home" value="home" activeView={view} onSelect={handleSelect} />
+              <SidebarItem icon={Bell} label="Reminders" value="reminders" activeView={view} onSelect={handleSelect} />
+              <SidebarItem icon={Calendar} label="Timeline" value="timeline" activeView={view} onSelect={handleSelect} />
             </nav>
           </motion.div>
         </>
