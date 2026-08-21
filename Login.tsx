@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { signInWithPopup } from "firebase/auth";
-import { auth, googleProvider } from "../firebase";
-import NoxIcon from "../components/NoxIcon";
+import { auth, googleProvider } from "./firebase";
+import NoxIcon from "./NoxIcon";
 
 export default function Login() {
   const [loading, setLoading] = useState(false);
@@ -11,16 +11,14 @@ export default function Login() {
     try {
       setLoading(true);
       setError("");
-      console.log("🔐 Starting Google sign-in with popup...");
-      
       const result = await signInWithPopup(auth, googleProvider);
-      
-      console.log("✅ Sign-in successful:", result.user.email);
-      // The App component will detect the auth state change and redirect automatically
-      
-    } catch (error: any) {
-      console.error("❌ Login error:", error);
-      setError(error.message || "Login failed. Please try again.");
+
+      if (!result.user) {
+        throw new Error("Google sign-in did not return a user.");
+      }
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Login failed. Please try again.";
+      setError(message);
       setLoading(false);
     }
   };
@@ -51,6 +49,7 @@ export default function Login() {
 
         {/* GOOGLE LOGIN BUTTON */}
         <button
+          type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
           className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-purple-700/50 transition py-3 rounded-lg font-medium flex items-center justify-center gap-2"

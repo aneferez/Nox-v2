@@ -9,7 +9,7 @@ export default function SplashScreen() {
       transition={{ duration: 0.8 }}
     >
       <motion.img
-        src="/nox-icon.jpg"
+        src={`${import.meta.env.BASE_URL}nox-icon.jpg`}
         alt="NOX Splash"
         className="w-44 h-44 object-cover rounded-2xl shadow-xl"
         initial={{ scale: 0.85, opacity: 0 }}

@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { CalendarDays } from "lucide-react";
-import AnalogClock from "../components/AnalogClock";
+import AnalogClock from "./AnalogClock";
 
 import {
   requestNotificationPermission,
   scheduleNotification,
-} from "../utils/notifications";
+} from "./notifications";
 
 type Props = {
   addReminder: (title: string, datetime: string) => void;
@@ -47,7 +47,11 @@ export default function Home({ addReminder }: Props) {
       {/* ADD REMINDER */}
       <div className="bg-zinc-900 p-5 rounded-2xl border border-zinc-800 shadow-md">
 
+        <label className="sr-only" htmlFor="reminder-title">
+          Reminder title
+        </label>
         <input
+          id="reminder-title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Reminder title"
@@ -57,7 +61,11 @@ export default function Home({ addReminder }: Props) {
         <div className="flex items-center gap-3 bg-black border border-zinc-700 rounded-lg p-3">
           <CalendarDays size={20} color="white" />
 
+          <label className="sr-only" htmlFor="reminder-datetime">
+            Reminder date and time
+          </label>
           <input
+            id="reminder-datetime"
             type="datetime-local"
             value={datetime}
             onChange={(e) => setDatetime(e.target.value)}
@@ -66,6 +74,7 @@ export default function Home({ addReminder }: Props) {
         </div>
 
         <button
+          type="button"
           onClick={handleAdd}
           className="mt-4 w-full bg-purple-600 p-3 rounded-lg hover:bg-purple-700 transition"
         >
